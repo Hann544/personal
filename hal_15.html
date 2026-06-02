@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Chuyy 😏</title>
+
+  <style>
+
+    body{
+      margin:0;
+      height:100vh;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+
+      background:linear-gradient(
+      135deg,
+      #3b2f45,
+      #5c5470,
+      #d67b9d
+      );
+
+      overflow:hidden;
+
+      font-family:'Poppins',sans-serif;
+    }
+
+    /* background ramai */
+    .deco{
+      position:absolute;
+      opacity:0.22;
+      animation:turun linear infinite;
+      user-select:none;
+    }
+
+    @keyframes turun{
+
+      from{
+        transform:
+        translateY(-120px)
+        rotate(0deg);
+      }
+
+      to{
+        transform:
+        translateY(110vh)
+        rotate(360deg);
+      }
+
+    }
+
+    /* bunga jatuh */
+    .flower{
+      position:absolute;
+      top:-100px;
+      font-size:30px;
+      opacity:0.7;
+      animation:bungaJatuh linear infinite;
+      user-select:none;
+    }
+
+    @keyframes bungaJatuh{
+
+      from{
+        transform:
+        translateY(-100px)
+        translateX(0px)
+        rotate(0deg);
+      }
+
+      to{
+        transform:
+        translateY(110vh)
+        translateX(120px)
+        rotate(360deg);
+      }
+
+    }
+
+    .flower1{
+      left:5%;
+      animation-duration:10s;
+    }
+
+    .flower2{
+      left:20%;
+      animation-duration:12s;
+      animation-delay:2s;
+    }
+
+    .flower3{
+      left:40%;
+      animation-duration:9s;
+      animation-delay:1s;
+    }
+
+    .flower4{
+      left:60%;
+      animation-duration:14s;
+      animation-delay:3s;
+    }
+
+    .flower5{
+      left:75%;
+      animation-duration:11s;
+    }
+
+    .flower6{
+      left:90%;
+      animation-duration:13s;
+      animation-delay:2s;
+    }
+
+    /* kotak utama */
+    .box{
+
+      width:320px;
+
+      padding:45px;
+
+      text-align:center;
+
+      border-radius:25px;
+
+      background:rgba(255,255,255,0.15);
+
+      backdrop-filter:blur(12px);
+
+      border:1px solid rgba(255,255,255,0.1);
+
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+
+      animation:naik 1s ease;
+
+      position:relative;
+      z-index:2;
+
+    }
+
+    /* animasi muncul */
+    @keyframes naik{
+
+      from{
+        transform:translateY(100px);
+        opacity:0;
+      }
+
+      to{
+        transform:translateY(0);
+        opacity:1;
+      }
+
+    }
+
+    /* tulisan */
+    .judul{
+
+      font-size:42px;
+
+      font-weight:bold;
+
+      color:#ffe5ee;
+
+      letter-spacing:2px;
+
+      text-shadow:0 0 10px rgba(255,182,193,0.4);
+
+    }
+
+    /* tombol next */
+    .next{
+
+      margin-top:25px;
+
+      padding:14px 40px;
+
+      background:#ff8fab;
+
+      border-radius:15px;
+
+      color:white;
+
+      text-decoration:none;
+
+      font-size:20px;
+
+      font-weight:bold;
+
+      transition:0.3s;
+
+      box-shadow:0 5px 15px rgba(255,143,171,0.4);
+
+      z-index:2;
+
+    }
+
+    .next:hover{
+
+      transform:scale(1.08);
+
+      background:#ff5d8f;
+
+      box-shadow:0 0 20px rgba(255,182,193,0.5);
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- background ramai -->
+
+  <div class="deco"
+       style="left:5%;
+       font-size:30px;
+       animation-duration:8s;">
+       🌸
+  </div>
+
+  <div class="deco"
+       style="left:12%;
+       font-size:20px;
+       animation-duration:12s;
+       animation-delay:2s;">
+       ✨
+  </div>
+
+  <div class="deco"
+       style="left:20%;
+       font-size:26px;
+       animation-duration:9s;">
+       🩷
+  </div>
+
+  <div class="deco"
+       style="left:32%;
+       font-size:24px;
+       animation-duration:13s;
+       animation-delay:3s;">
+       💫
+  </div>
+
+  <div class="deco"
+       style="left:45%;
+       font-size:32px;
+       animation-duration:10s;">
+       🌙
+  </div>
+
+  <div class="deco"
+       style="left:55%;
+       font-size:25px;
+       animation-duration:7s;">
+       💖
+  </div>
+
+  <div class="deco"
+       style="left:68%;
+       font-size:28px;
+       animation-duration:11s;
+       animation-delay:1s;">
+       🌸
+  </div>
+
+  <div class="deco"
+       style="left:80%;
+       font-size:22px;
+       animation-duration:14s;">
+       ⭐
+  </div>
+
+  <div class="deco"
+       style="left:90%;
+       font-size:26px;
+       animation-duration:9s;">
+       🩷
+  </div>
+
+  <!-- bunga jatuh -->
+
+  <div class="flower flower1">🌸</div>
+  <div class="flower flower2">🌸</div>
+  <div class="flower flower3">🌸</div>
+  <div class="flower flower4">🌸</div>
+  <div class="flower flower5">🌸</div>
+  <div class="flower flower6">🌸</div>
+
+  <!-- kotak -->
+  <div class="box">
+
+    <div class="judul">
+    yakaliii dah ngoding lama cmn ituu wkwkw
+    </div>
+
+  </div>
+
+  <!-- tombol next -->
+  <a href="hal_16.html"
+     class="next">
+
+     Next
+
+  </a>
+
+</body>
+</html>

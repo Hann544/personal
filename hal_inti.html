@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAABEEDEEEE 🎀</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap');
+
+        :root {
+            --pink-main: #ff85a1;
+            --pink-light: #ffb3c6;
+            --gold: #ffd700;
+            --white: #ffffff;
+            --bg-dark: #1a0533;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #2b1055, #1a0533, #050010);
+            overflow: hidden;
+            font-family: 'Quicksand', "Comic Sans MS", sans-serif;
+        }
+
+        /* Latar Belakang Bintang Berkedip */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            background: transparent;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: floating 3s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Desain Kado dengan Animasi Goyang (Wobble) */
+        .gift-box {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: wobble 2.5s ease-in-out infinite alternate;
+        }
+        
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            85% { transform: rotate(0deg) scale(1); }
+            90% { transform: rotate(-5deg) scale(1.03); }
+            95% { transform: rotate(5deg) scale(1.03); }
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1) !important;
+            animation-play-state: paused;
+        }
+
+        .box-body {
+            width: 100%;
+            height: 100%;
+            background: var(--pink-main);
+            border-radius: 12px;
+            box-shadow: 0 0 40px rgba(255, 133, 161, 0.6);
+            position: relative;
+        }
+
+        .lid {
+            width: 200px;
+            height: 45px;
+            background: var(--pink-main);
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            z-index: 11;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.5s ease;
+        }
+
+        .ribbon-v {
+            position: absolute;
+            top: 0; left: 75px;
+            width: 30px; height: 100%;
+            background: var(--white);
+        }
+
+        .ribbon-h {
+            position: absolute;
+            top: 75px; left: 0;
+            width: 100%; height: 30px;
+            background: var(--white);
+        }
+
+        .bow {
+            position: absolute;
+            top: -35px; left: 50%;
+            transform: translateX(-50%);
+            width: 80px; height: 40px;
+            z-index: 12;
+        }
+        .bow::before, .bow::after {
+            content: '';
+            position: absolute;
+            width: 40px; height: 40px;
+            background: var(--white);
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(45deg);
+        }
+        .bow::after {
+            left: 40px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+        }
+
+        /* Konten Setelah Dibuka */
+        .content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 90vw;
+            max-width: 450px;
+            text-align: center;
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gift-box.open {
+            transform: scale(0) rotate(15deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .gift-box.open + .content {
+            opacity: 1;
+            transform: translate(-50%, -52%) scale(1);
+        }
+
+        /* Kue Ulang Tahun */
+        .cake { margin-bottom: 20px; position: relative; cursor: pointer;}
+        .layer {
+            border-radius: 15px 15px 5px 5px;
+            margin: 0 auto;
+            border-bottom: 4px solid rgba(0,0,0,0.05);
+        }
+        .l1 { width: 150px; height: 50px; background: #ffc1e3; }
+        .l2 { width: 110px; height: 42px; background: #f8bbd0; }
+        .l3 { width: 70px; height: 34px; background: #f48fb1; }
+
+        .candle {
+            width: 12px; height: 35px;
+            background: linear-gradient(to bottom, #fff, var(--gold));
+            margin: 0 auto;
+            border-radius: 3px;
+        }
+
+        .flame {
+            width: 14px; height: 22px; background: #ffaa00;
+            border-radius: 50% 50% 20% 20%;
+            margin: -18px auto 0;
+            box-shadow: 0 0 20px #ffcc00, 0 0 30px #ff5500;
+            animation: burn 0.3s infinite alternate;
+            transition: opacity 0.5s ease;
+        }
+        .flame.out {
+            opacity: 0;
+            animation: none;
+        }
+
+        /* Efek Asap Rokok/Lilin setelah ditiup */
+        .smoke {
+            position: absolute;
+            top: -25px; left: 50%;
+            transform: translateX(-50%);
+            width: 4px; height: 20px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes smokeRise {
+            0% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.6; filter: blur(1px); }
+            100% { transform: translateX(-30%) translateY(-40px) scale(3); opacity: 0; filter: blur(4px); }
+        }
+
+        @keyframes burn { 
+            from { transform: scale(1) rotate(-2deg); } 
+            to { transform: scale(1.2) rotate(2deg); } 
+        }
+
+        /* Teks Judul Dengan Efek Glow Berwarna */
+        h1 { 
+            font-family: 'Pacifico', cursive; 
+            color: var(--gold); 
+            font-size: 2.8rem; 
+            margin: 10px 0; 
+            animation: rainbowGlow 2s infinite ease-in-out;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        @keyframes rainbowGlow {
+            0%, 100% { 
+                color: #ffd700; 
+                text-shadow: 0 0 15px rgba(255, 215, 0, 0.8), 0 0 30px #ff85a1;
+            }
+            50% { 
+                color: #ffb3c6; 
+                text-shadow: 0 0 20px #ff85a1, 0 0 40px #d4a5ff;
+            }
+        }
+
+        p { 
+            font-size: 1.25rem; 
+            color: #fff; 
+            line-height: 1.6; 
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.7); 
+            font-weight: bold;
+            margin: 5px 0 20px 0;
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -60px;
+            color: var(--white);
+            font-style: italic;
+            opacity: 0.9;
+            width: 200px;
+            text-align: center;
+            font-size: 1.1rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Tombol Tiup Lilin */
+        .btn-action {
+            background: linear-gradient(45deg, #ff85a1, #d4a5ff);
+            border: none;
+            padding: 12px 25px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 133, 161, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .btn-action:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 133, 161, 0.6);
+        }
+
+        /* Balon Hiasan */
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            z-index: 2;
+            opacity: 0;
+            bottom: -100px;
+            transition: opacity 0.5s;
+        }
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -8px; left: 22px;
+            width: 0; height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+        }
+        @keyframes flyUp {
+            0% { bottom: -100px; transform: translateX(0) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateX(30px) rotate(10deg); }
+            100% { bottom: 110vh; transform: translateX(-30px) rotate(-10deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="starContainer"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/2205/2205-84.wav" type="audio/wav">
+    </audio>
+
+    <div class="wrapper">
+        <div class="gift-box" id="giftBox">
+            <div class="lid">
+                <div class="bow"></div>
+                <div class="ribbon-v" style="left: 85px;"></div>
+            </div>
+            <div class="box-body">
+                <div class="ribbon-v"></div>
+                <div class="ribbon-h"></div>
+            </div>
+            <div class="hint">Coba klik kadonya ✨</div>
+        </div>
+
+        <div class="content">
+            <div class="cake" id="cakeContainer">
+                <div class="smoke" id="candleSmoke"></div>
+                <div class="flame" id="cakeFlame"></div>
+                <div class="candle"></div>
+                <div class="layer l3"></div>
+                <div class="layer l2"></div>
+                <div class="layer l1"></div>
+            </div>
+            <h1>HAPPYYYY BIRTHDAYYY 🎀</h1>
+            <p>Untuk putri kecil yang suka marah-marah wkwk,<br>
+            Semoga sehat-sehat terus,<br>
+            panjang umur & sehat selalu ya manissss ✨</p>
+            
+            <button class="btn-action" id="blowBtn">Klik untuk Tiup Lilin! 🎂</button>
+        </div>
+    </div>
+
+    <script>
+        const giftBox = document.getElementById('giftBox');
+        const bgMusic = document.getElementById('bgMusic');
+        const blowBtn = document.getElementById('blowBtn');
+        const cakeFlame = document.getElementById('cakeFlame');
+        const candleSmoke = document.getElementById('candleSmoke');
+        const starContainer = document.getElementById('starContainer');
+
+        // Buat efek bintang di background otomatis
+        for (let i = 0; i < 50; i++) {
+            let star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.width = Math.random() * 4 + 'px';
+            star.style.height = star.style.width;
+            star.style.backgroundColor = '#fff';
+            star.style.borderRadius = '50%';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.opacity = Math.random();
+            star.style.animation = `floating ${Math.random() * 3 + 2}s infinite ease-in-out`;
+            starContainer.appendChild(star);
+        }
+
+        // Fungsi membuat balon terbang acak
+        function spawnBalloons() {
+            const colors = ['#ff85a1', '#ffd700', '#d4a5ff', '#ffb3c6', '#64dfdf'];
+            for(let i=0; i<20; i++) { // Jumlah balon ditambah agar lebih ramai
+                setTimeout(() => {
+                    let balloon = document.createElement('div');
+                    balloon.classList.add('balloon');
+                    let randomColor = colors[Math.floor(Math.random() * colors.length)];
+                    balloon.style.backgroundColor = randomColor;
+                    balloon.style.left = Math.random() * 100 + 'vw';
+                    balloon.style.animation = `flyUp ${Math.random() * 4 + 4}s linear forwards`;
+                    
+                    document.body.appendChild(balloon);
+                    setTimeout(() => balloon.remove(), 8000);
+                }, i * 250);
+            }
+        }
+
+        // Aksi ketika kado diklik
+        giftBox.addEventListener('click', () => {
+            giftBox.classList.add('open');
+            document.querySelector('.wrapper').style.animation = 'none';
+            
+            // Putar musik
+            bgMusic.play().catch(e => console.log("Musik tertunda aturan browser"));
+
+            // Mulai buat balon bermunculan
+            spawnBalloons();
+
+            // --- ANIMASI CONFETTI MERIAH ---
+            var duration = 6 * 1000;
+            var animationEnd = Date.now() + duration;
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                // Dari KIRI
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 65,
+                    origin: { x: 0, y: 0.6 },
+                    colors: ['#ff85a1', '#ffd700', '#ffffff', '#d4a5ff']
+                });
+                
+                // Dari KANAN
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 65,
+                    origin: { x: 1, y: 0.6 },
+                    colors: ['#ff85a1', '#ffd700', '#ffffff', '#d4a5ff']
+                });
+
+                // Dari TENGAH berkala dengan custom emoji biar menggemaskan
+                if(timeLeft % 400 < 50) {
+                    confetti({
+                        particleCount: 20,
+                        startVelocity: 25,
+                        spread: 360,
+                        origin: { x: 0.5, y: 0.4 },
+                        scalar: 1.2,
+                        shapes: ['emoji'],
+                        shapeOptions: {
+                            emoji: {
+                                value: ['💝', '💖', '✨', '🎀']
+                            }
+                        }
+                    });
+                }
+            }, 50);
+
+            // Ledakan pertama yang besar saat kado dibuka
+            confetti({
+                particleCount: 200,
+                spread: 130,
+                origin: { y: 0.6 },
+                colors: ['#ff85a1', '#ffd700', '#ffffff', '#d4a5ff']
+            });
+        });
+
+        // Fitur Interaktif Tiup Lilin + Efek Asap
+        blowBtn.addEventListener('click', () => {
+            if(!cakeFlame.classList.contains('out')) {
+                cakeFlame.classList.add('out'); // Matikan api
+                
+                // Trigger animasi asap lilin mati
+                candleSmoke.style.animation = 'smokeRise 1.5s ease-out forwards';
+
+                blowBtn.innerText = "Selamat Ulang Tahun! 🎉";
+                blowBtn.style.background = "linear-gradient(45deg, #10b981, #059669)";
+
+                // Efek kembang api besar yang bertubi-tubi saat lilin ditiup
+                let defaults = { spread: 360, ticks: 50, gravity: 0, decay: 0.94, startVelocity: 30, colors: ['#ffe600', '#ff69b4', '#66ccff', '#99ff33'] };
+                
+                function shoot() {
+                    confetti({ ...defaults, particleCount: 40, scalar: 1.2, shapes: ['star'] });
+                    confetti({ ...defaults, particleCount: 20, scalar: 0.75, shapes: ['circle'] });
+                }
+                
+                shoot();
+                setTimeout(shoot, 100);
+                setTimeout(shoot, 200);
+            }
+        });
+    </script>
+</body>
+</html>

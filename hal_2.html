@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>File Tidak Ditemukan</title>
+
+  <style>
+
+    body{
+      margin:0;
+      background:#202124;
+      font-family:Arial,sans-serif;
+      color:#e8eaed;
+    }
+
+    .container{
+      margin-top:120px;
+      margin-left:90px;
+      width:900px;
+    }
+
+    /* ICON FILE */
+    .icon{
+      width:42px;
+      height:52px;
+      border:3px solid #9aa0a6;
+      position:relative;
+      margin-bottom:40px;
+      box-sizing:border-box;
+    }
+
+    /* lipatan pojok */
+    .icon::before{
+      content:"";
+      position:absolute;
+      top:-3px;
+      right:-3px;
+      width:12px;
+      height:12px;
+      background:#202124;
+      border-left:3px solid #9aa0a6;
+      border-bottom:3px solid #9aa0a6;
+    }
+
+    /* mata */
+    .mata1{
+      position:absolute;
+      top:12px;
+      left:9px;
+      width:4px;
+      height:8px;
+      background:#9aa0a6;
+    }
+
+    .mata2{
+      position:absolute;
+      top:12px;
+      right:9px;
+      width:4px;
+      height:8px;
+      background:#9aa0a6;
+    }
+
+    /* mulut sedih */
+    .mulut{
+      position:absolute;
+      bottom:10px;
+      left:9px;
+      width:16px;
+      height:4px;
+      border:3px solid #9aa0a6;
+      border-top:none;
+      box-sizing:border-box;
+    }
+
+    /* JUDUL */
+    .judul{
+      font-size:24px;
+      font-weight:500;
+      margin-bottom:28px;
+      color:#9aa0a6;
+    }
+
+    /* TEKS */
+    .teks{
+      font-size:15px;
+      color:#9aa0a6;
+      line-height:1.5;
+      margin-bottom:35px;
+    }
+
+    /* ERROR */
+    .error{
+      font-size:12px;
+      color:#9aa0a6;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- icon -->
+    <div class="icon">
+
+      <div class="mata1"></div>
+      <div class="mata2"></div>
+      <div class="mulut"></div>
+
+    </div>
+
+    <!-- judul -->
+    <div class="judul">
+      File Anda tidak dapat diakses
+    </div>
+
+    <!-- teks -->
+    <div class="teks">
+      File mungkin telah dipindahkan,
+      diedit, atau dihapus.
+    </div>
+
+    <!-- error -->
+    <div class="error">
+      ERR_FILE_NOT_FOUND
+    </div>
+
+  </div>
+<script>
+  setTimeout(function() {
+    window.location.href = "hal_3.html";
+  }, 120000);
+</script>
+</body>
+</html>

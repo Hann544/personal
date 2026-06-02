@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KODE RAHASIA </title>
+
+  <style>
+
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ffd6e7,#ffc2d1);
+      font-family:Arial;
+      overflow:hidden;
+    }
+
+    /* background lucu */
+    .love{
+      position:absolute;
+      font-size:25px;
+      animation:jatuh 5s linear infinite;
+      opacity:0.5;
+    }
+
+    @keyframes jatuh{
+      from{
+        transform:translateY(-100px);
+      }
+
+      to{
+        transform:translateY(100vh);
+      }
+    }
+
+    /* kotak utama */
+    .container{
+      background:white;
+      padding:30px;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 10px 20px rgba(0,0,0,0.2);
+      animation:muncul 1s ease;
+      z-index:2;
+    }
+
+    @keyframes muncul{
+      from{
+        transform:scale(0.7);
+        opacity:0;
+      }
+
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    /* judul */
+    .judul{
+      margin-bottom:15px;
+      font-size:25px;
+      color:#ff4f81;
+      font-weight:bold;
+    }
+
+    /* kotak hasil */
+    .hasil{
+      width:280px;
+      min-height:60px;
+      border:3px solid pink;
+      border-radius:15px;
+      margin-bottom:20px;
+      font-size:20px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:10px;
+      word-wrap:break-word;
+      overflow-wrap:break-word;
+      background:#fff0f5;
+      color:#ff4f81;
+      font-weight:bold;
+      outline:none;
+      cursor:text;
+    }
+
+    .kode{
+      margin-bottom:15px;
+      color:#ff69a6;
+      font-size:20px;
+    }
+
+    /* area tombol */
+    .menu-btn{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      margin-top:20px;
+      margin-bottom:20px;
+    }
+
+    /* tombol enter + hapus */
+    .enter-box,
+    .hapus-box{
+      width:120px;
+      padding:15px;
+      background:#ff8fb1;
+      color:white;
+      font-weight:bold;
+      border-radius:15px;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    .enter-box:hover,
+    .hapus-box:hover{
+      transform:scale(1.1);
+      background:#ff5c93;
+    }
+
+    /* tombol angka */
+    .btn-area{
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      margin-top:20px;
+    }
+
+    button{
+      width:90px;
+      height:90px;
+      border:none;
+      border-radius:20px;
+      font-size:35px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      background:#ff8fb1;
+      color:white;
+      box-shadow:0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    button:hover{
+      transform:scale(1.1) rotate(5deg);
+      background:#ff5c93;
+    }
+
+    button:active{
+      transform:scale(0.9);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- background -->
+  <div class="love" style="left:10%">💖</div>
+  <div class="love" style="left:30%; animation-delay:1s;">🌸</div>
+  <div class="love" style="left:50%; animation-delay:2s;">🩷</div>
+  <div class="love" style="left:70%; animation-delay:3s;">✨</div>
+  <div class="love" style="left:90%; animation-delay:4s;">💗</div>
+
+  <!-- isi utama -->
+  <div class="container">
+
+    <div class="judul">
+      KODE RAHASIA 😏
+    </div>
+
+    <!-- hasil -->
+    <div class="hasil"
+         id="hasil"
+         contenteditable="true"
+         onpaste="tempel(event)">
+    </div>
+
+    <!-- tulisan -->
+    <div class="kode">
+      clue= "nara"
+    </div>
+
+    <!-- tombol enter + hapus -->
+    <div class="menu-btn">
+
+      <div class="enter-box" onclick="masukHalaman()">
+        ENTER
+      </div>
+
+      <div class="hapus-box" onclick="hapusKode()">
+        HAPUS
+      </div>
+
+    </div>
+
+    <!-- tombol angka -->
+    <div class="btn-area">
+      <button onclick="tambah('0')">0</button>
+      <button onclick="tambah('1')">1</button>
+    </div>
+
+  </div>
+
+  <script>
+
+    let hasil = document.getElementById("hasil");
+
+    // kode benar
+    let kodeBenar =
+    "01101110011000010111001001100001";
+
+    // tambah angka
+    function tambah(angka){
+
+      hasil.innerHTML += angka;
+
+    }
+
+    // tombol enter
+    function masukHalaman(){
+
+      let isiKode = hasil.innerHTML;
+
+      // cek kode
+      if(isiKode === kodeBenar){
+
+        window.location.href = "hal_2.html";
+
+      }else{
+
+        hasil.innerHTML = "SALAHH SAYANGGG !!!!";
+
+      }
+
+    }
+
+    // tombol hapus
+    function hapusKode(){
+
+      // kalau tulisan salah muncul
+      if(
+        hasil.innerHTML ===
+        "SALAHH SAYANGGG !!!!"
+      ){
+
+        hasil.innerHTML = "";
+
+      }
+
+      // kalau kode biasa
+      else{
+
+        hasil.innerHTML =
+          hasil.innerHTML.slice(0, -1);
+
+      }
+
+    }
+
+    // fitur paste
+    function tempel(event){
+
+      event.preventDefault();
+
+      let teks =
+      (event.clipboardData || window.clipboardData)
+      .getData("text");
+
+      hasil.innerHTML += teks;
+
+    }
+
+  </script>
+
+</body>
+</html>
